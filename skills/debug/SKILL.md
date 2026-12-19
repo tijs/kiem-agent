@@ -48,3 +48,12 @@ remaining work.
 
 - **Under Pi:** `kiem_notes` / `kiem_note_add` (type `solution`) / `kiem_todo_add`.
 - Keep the note small — the reusable lesson, not a transcript of the hunt.
+
+## Replication
+
+Start with `kiem context --task "<task>" --json` when available. Use
+`kiem recall "<terms>" --json` for relevant history. Check source notes.
+Include `kiem sync-status --json` health in your normal Kiem response.
+Only claim replication for confirmed synced state. Flag pending, stale,
+unknown or missing confirmation in chat, including on legacy CLIs. Continue
+safe work offline. Follow the projects skill for stale edits and retries.

@@ -55,3 +55,12 @@ todos.
 - Before writing, `kiem notes --type solution` to check an existing note already
   covers it — update rather than duplicate.
 - One solution per note; link related ones by mentioning their titles.
+
+## Replication
+
+Start with `kiem context --task "<task>" --json` when available. Use
+`kiem recall "<terms>" --json` for relevant history. Check source notes.
+Include `kiem sync-status --json` health in your normal Kiem response.
+Only claim replication for confirmed synced state. Flag pending, stale,
+unknown or missing confirmation in chat, including on legacy CLIs. Continue
+safe work offline. Follow the projects skill for stale edits and retries.

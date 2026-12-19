@@ -12,7 +12,7 @@ description: >-
 # Kiem plan
 
 The plan is a Kiem **note**, not a repo file. It lives in Kiem tagged
-`proj/<slug>`, so it syncs across machines, is editable in the Kiem app, and the
+`proj/<slug>`, so it can sync across machines and the
 next agent reads it from Kiem — nothing is written to the project directory.
 
 ## 1. Read the state first (don't re-derive from code)
@@ -57,8 +57,7 @@ content line (frontmatter doesn't count), and the `- [ ]` unit lines become
 open project todos automatically. Keep the plan focused; split genuinely
 separate efforts into separate plan notes.
 
-The frontmatter is plain markdown the Kiem app already renders as a callout
-and surfaces in its status bar/sidebar — not a Kiem-specific field. `active`/
+The CLI indexes the frontmatter as note status — not a Kiem-specific field. `active`/
 `completed` matches this user's existing convention across their other repos;
 **work** flips it to `completed` when the plan's units are all done.
 
@@ -81,3 +80,12 @@ questions, and unchecked status.
   any other agent.
 - Hand off to **work** to execute the plan; it reads this note back from Kiem.
 - Do not spin up reviewer/critic subagents here — planning is a single focused pass.
+
+## Replication
+
+Start with `kiem context --task "<task>" --json` when available. Use
+`kiem recall "<terms>" --json` for relevant history. Check source notes.
+Include `kiem sync-status --json` health in your normal Kiem response.
+Only claim replication for confirmed synced state. Flag pending, stale,
+unknown or missing confirmation in chat, including on legacy CLIs. Continue
+safe work offline. Follow the projects skill for stale edits and retries.

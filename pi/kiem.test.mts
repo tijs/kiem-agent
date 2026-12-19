@@ -15,6 +15,7 @@
  */
 
 const EXPECTED = [
+	"kiem_context", "kiem_recall", "kiem_sync_status",
 	"kiem_edit_lines",
 	"kiem_note_add",
 	"kiem_notes",
@@ -106,6 +107,11 @@ async function main() {
 	const call = (n: string, p: any) =>
 		byName[n].execute("t", p, undefined, undefined, {});
 
+	for (const name of ["kiem_context", "kiem_recall", "kiem_sync_status"]) {
+		const result = await call(name, { query: "fixture" });
+		if (result.isError) throw new Error(result.content[0].text);
+		JSON.parse(result.content[0].text);
+	}
 	const todos = await call("kiem_todos", {});
 	if (todos.isError)
 		throw new Error(`kiem_todos errored: ${todos.content[0].text}`);

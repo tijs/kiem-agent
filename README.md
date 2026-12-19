@@ -8,7 +8,7 @@ follows a lean **plan → work → review → compound** loop without scattering
 across gitignored repo files. A separate, optional `kiem-maintainer` companion
 contains tooling for maintaining these skills themselves.
 
-Kiem itself — the app, Rust core, and `kiem` CLI — lives in the `kiem-app` repo.
+Kiem itself — the Rust core and `kiem` CLI — lives in the `kiem-app` repo.
 This repo is optional: Kiem works without it. It exists to make the agent-facing
 side installable per ecosystem.
 
@@ -75,7 +75,7 @@ and public workflow skills only:
 ```bash
 pi install git:github.com/tijs/kiem-agent
 # pinned to a public release:
-pi install git:github.com/tijs/kiem-agent@v0.8.0
+pi install git:github.com/tijs/kiem-agent@v0.9.0
 ```
 
 Maintainers install the companion package too. Because Pi installs one package
@@ -92,7 +92,7 @@ commands below.
 
 The two package roots keep maintainer skills out of normal Pi installs.
 
-Prerequisite: the `kiem` CLI on `PATH` (Kiem app → *Install Command Line Tool*,
+Prerequisite: the `kiem` CLI on `PATH` (`brew install tijs/tap/kiem`,
 or `cargo install --path crates/kiem-cli` in the kiem-app repo).
 
 ## Other agents

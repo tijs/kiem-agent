@@ -11,3 +11,8 @@ This repo is a Kiem project. Its task list, decisions, and progress live in Kiem
 
 `kiem project add "<Name>"` onboards a new repo (writes the committed `.kiem`
 marker and this pointer).
+
+Use `kiem context --task "<task>" --json` for a compact briefing. Include
+`kiem sync-status --json` health in your response. Warn about stale or
+unconfirmed memory in chat. Guard checkbox updates with `--expect` and the
+version from `kiem show --json`.

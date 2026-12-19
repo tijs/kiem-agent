@@ -38,7 +38,7 @@ async function runKiem(args: string[]): Promise<{ ok: boolean; text: string }> {
 		// A spawn-level failure (ENOENT/EACCES/ENOTDIR...) means the binary can't be
 		// run at all — tell the agent to install it rather than reconstruct state.
 		const reason = err.syscall?.startsWith("spawn")
-			? `\`${KIEM}\` is not runnable (${err.message}). Install the kiem CLI (Kiem app → Install Command Line Tool, or \`cargo install --path crates/kiem-cli\`) or set KIEM_BIN. Do NOT reconstruct project state from code — ask the user to install kiem.`
+			? `\`${KIEM}\` is not runnable (${err.message}). Install the kiem CLI (brew install tijs/tap/kiem, or \`cargo install --path crates/kiem-cli\`) or set KIEM_BIN. Do NOT reconstruct project state from code — ask the user to install kiem.`
 			: stderr || err.message || String(e);
 		return { ok: false, text: reason };
 	}
@@ -110,6 +110,29 @@ export function noteAddArgs(params: {
 }
 
 export default function kiemExtension(pi: ExtensionAPI) {
+	pi.registerTool({
+		name: "kiem_sync_status",
+		label: "Kiem: replication status",
+		description: "Check confirmation, pending writes and stale replicas before reporting.",
+		parameters: Type.Object({}),
+		async execute() {
+			return toResult(await runKiem(["sync-status"]));
+		},
+	});
+	for (const command of ["context", "recall"] as const) {
+		pi.registerTool({
+			name: `kiem_${command}`,
+			label: `Kiem: ${command}`,
+			description: "Read a bounded project briefing or recall matching project notes with sync health.",
+			parameters: Type.Object({ query: Type.String(), project: projectParam }),
+			async execute(_id, params) {
+				const args = [command, ...(command === "context" ? ["--task"] : []),
+					...validateOptionValue(params.query, "query")];
+				if (params.project) args.push("--project", ...validateOptionValue(params.project, "project"));
+				return toResult(await runKiem(args));
+			},
+		});
+	}
 	pi.registerTool({
 		name: "kiem_project_current",
 		label: "Kiem: current project",
@@ -286,6 +309,7 @@ export default function kiemExtension(pi: ExtensionAPI) {
 			index: Type.Integer({
 				description: "The todo's 1-based positional index within the note (1 = first checkbox; 0 is rejected)",
 			}),
+			expect_version: Type.Optional(Type.String()),
 			checked: Type.Boolean({
 				description: "true to check (done), false to uncheck",
 			}),
@@ -293,7 +317,7 @@ export default function kiemExtension(pi: ExtensionAPI) {
 		async execute(_id, params) {
 			const verb = params.checked ? "check" : "uncheck";
 			return toResult(
-				await runKiem(["todo", verb, params.note_id, String(params.index)]),
+				await runKiem(["todo", verb, params.note_id, String(params.index), ...(params.expect_version ? ["--expect", params.expect_version] : [])]),
 			);
 		},
 	});
